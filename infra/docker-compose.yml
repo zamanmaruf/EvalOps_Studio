@@ -1,0 +1,105 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-evalops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-evalops_password}
+      POSTGRES_DB: ${POSTGRES_DB:-evalops}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-evalops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:RELEASE.2024-05-10T01-41-38Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-evalops_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-evalops_minio_password}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  api:
+    build:
+      context: ../
+      dockerfile: infra/dockerfiles/api.Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-evalops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-evalops_password}
+      POSTGRES_DB: ${POSTGRES_DB:-evalops}
+      POSTGRES_PORT: 5432
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+  worker:
+    build:
+      context: ../
+      dockerfile: infra/dockerfiles/worker.Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-evalops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-evalops_password}
+      POSTGRES_DB: ${POSTGRES_DB:-evalops}
+      POSTGRES_PORT: 5432
+      REDIS_URL: redis://redis:6379/0
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-evalops_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-evalops_minio_password}
+      MINIO_BUCKET_TRACES: ${MINIO_BUCKET_TRACES:-evalops-traces}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  web:
+    build:
+      context: ../
+      dockerfile: infra/dockerfiles/web.Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:
+  minio_data:
+

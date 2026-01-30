@@ -1,0 +1,15 @@
+node_modules
+.next
+.turbo
+.venv
+__pycache__
+.pytest_cache
+.DS_Store
+dist
+build
+.coverage
+coverage.xml
+*.log
+env/
+.env
+

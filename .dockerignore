@@ -1,0 +1,36 @@
+# Dependencies - avoid copying into worker/api; web installs its own
+node_modules
+.pnpm-store
+
+# Build outputs
+.next
+.turbo
+dist
+build
+
+# Python
+.venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+.coverage
+coverage.xml
+
+# Test artifacts
+playwright-report
+test-results
+.e2e
+
+# Git
+.git
+.gitignore
+
+# IDE / OS
+.DS_Store
+*.log
+
+# Env - use env_file at runtime, don't bake into image
+.env
+.env.local
+.env.*.local

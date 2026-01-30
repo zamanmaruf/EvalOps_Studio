@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # API unit/integration tests (pytest)
+  # ─────────────────────────────────────────────────────────────────────────
+  api-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: evalops
+          POSTGRES_PASSWORD: evalops_password
+          POSTGRES_DB: evalops
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U evalops"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_USER: evalops
+      POSTGRES_PASSWORD: evalops_password
+      POSTGRES_DB: evalops
+      REDIS_URL: redis://localhost:6379/0
+      TEST_DATABASE_URL: postgresql+psycopg2://evalops:evalops_password@localhost:5432/evalops_test
+      API_JWT_SECRET: test-jwt-secret-not-for-prod
+      PYTHONPATH: packages/shared/python:apps/api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create test DB
+        run: |
+          PGPASSWORD=evalops_password psql -h localhost -U evalops -d postgres -c "CREATE DATABASE evalops_test;"
+
+      - name: Install API deps
+        run: pip install -r apps/api/requirements.txt
+
+      - name: Run API tests
+        run: python -m pytest apps/api/tests -v -x
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # End-to-end tests (Playwright)
+  # ─────────────────────────────────────────────────────────────────────────
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      # Use default dev values; override JWT secret to avoid validation failure
+      API_JWT_SECRET: ci-jwt-secret-not-for-prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Enable corepack (pnpm)
+        run: corepack enable
+
+      - name: Install pnpm deps
+        run: pnpm install
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install chromium
+        working-directory: apps/web
+
+      - name: Start Docker Compose stack
+        run: docker compose -f infra/docker-compose.yml up -d --build
+
+      - name: Wait for API to be ready
+        run: |
+          for i in {1..30}; do
+            if curl -sf http://localhost:8000/healthz; then
+              echo "API is up"
+              break
+            fi
+            echo "Waiting for API... ($i)"
+            sleep 3
+          done
+
+      - name: Wait for Web app to be ready
+        run: |
+          for i in {1..30}; do
+            if curl -sf http://localhost:3000; then
+              echo "Web is up"
+              break
+            fi
+            echo "Waiting for Web... ($i)"
+            sleep 3
+          done
+
+      - name: Seed demo data
+        run: docker compose -f infra/docker-compose.yml exec -T api python /repo/scripts/seed_demo.py
+
+      - name: Run Playwright E2E tests
+        run: pnpm exec playwright test
+        working-directory: apps/web
+
+      - name: Stop Docker Compose stack
+        if: always()
+        run: docker compose -f infra/docker-compose.yml down -v

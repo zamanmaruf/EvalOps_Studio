@@ -1,0 +1,200 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]: EvalOps Studio
+      - navigation [ref=e5]:
+        - link "Dashboard" [ref=e6] [cursor=pointer]:
+          - /url: /app
+        - link "Traces" [active] [ref=e7] [cursor=pointer]:
+          - /url: /app/traces
+        - link "Datasets" [ref=e8] [cursor=pointer]:
+          - /url: /app/datasets
+        - link "Suites" [ref=e9] [cursor=pointer]:
+          - /url: /app/suites
+        - link "Eval Runs" [ref=e10] [cursor=pointer]:
+          - /url: /app/evals
+        - link "Diff" [ref=e11] [cursor=pointer]:
+          - /url: /app/diff
+        - link "Replay" [ref=e12] [cursor=pointer]:
+          - /url: /app/replay
+        - link "Red-team" [ref=e13] [cursor=pointer]:
+          - /url: /app/redteam
+        - link "Settings" [ref=e14] [cursor=pointer]:
+          - /url: /app/settings
+    - main [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: Project
+          - combobox [ref=e19]:
+            - option "Demo Project" [selected]
+          - generic [ref=e20]: Env
+          - combobox [ref=e21]:
+            - option "dev"
+            - option "staging" [selected]
+            - option "prod"
+        - generic [ref=e22]:
+          - generic [ref=e23]: demo@evalops.local
+          - button "Logout" [ref=e24] [cursor=pointer]
+      - generic [ref=e26]:
+        - heading "Dashboard" [level=1] [ref=e27]
+        - generic [ref=e28]:
+          - paragraph [ref=e29]: Overview of recent activity. Traces flow into evaluations; diffs and replays help compare and iterate.
+          - generic [ref=e31]:
+            - generic [ref=e32]: Traces
+            - generic [ref=e33]: →
+            - generic [ref=e34]: Evaluate
+            - generic [ref=e35]: →
+            - generic [ref=e36]: Diff
+            - generic [ref=e37]: →
+            - generic [ref=e38]: Replay
+        - generic [ref=e39]:
+          - generic [ref=e40]:
+            - paragraph [ref=e41]: Total traces
+            - paragraph [ref=e42]: "20"
+            - paragraph [ref=e43]: Avg 1523 ms · $0.0330 cost
+          - generic [ref=e44]:
+            - paragraph [ref=e45]: Avg eval score
+            - paragraph [ref=e46]: 81.5%
+            - paragraph [ref=e47]: 2 completed runs
+          - generic [ref=e48]:
+            - paragraph [ref=e49]: Total regressions
+            - paragraph [ref=e50]: "0"
+            - paragraph [ref=e51]: Across 8 diffs
+          - generic [ref=e52]:
+            - paragraph [ref=e53]: Red-team runs
+            - paragraph [ref=e54]: "5"
+            - paragraph [ref=e55]: 4 completed
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - heading "Recent traces" [level=2] [ref=e60]
+                - paragraph [ref=e61]: LLM calls ingested from your app
+              - link "View all" [ref=e62] [cursor=pointer]:
+                - /url: /app/traces
+            - generic [ref=e63]:
+              - link "#61/29/2026, 11:42:07 PM · ok" [ref=e64] [cursor=pointer]:
+                - /url: /app/traces/6
+                - generic [ref=e65]: "#6"
+                - generic [ref=e66]: 1/29/2026, 11:42:07 PM · ok
+              - link "#71/29/2026, 11:40:07 PM · ok" [ref=e67] [cursor=pointer]:
+                - /url: /app/traces/7
+                - generic [ref=e68]: "#7"
+                - generic [ref=e69]: 1/29/2026, 11:40:07 PM · ok
+              - link "#81/29/2026, 11:38:07 PM · ok" [ref=e70] [cursor=pointer]:
+                - /url: /app/traces/8
+                - generic [ref=e71]: "#8"
+                - generic [ref=e72]: 1/29/2026, 11:38:07 PM · ok
+              - link "#91/29/2026, 11:36:07 PM · ok" [ref=e73] [cursor=pointer]:
+                - /url: /app/traces/9
+                - generic [ref=e74]: "#9"
+                - generic [ref=e75]: 1/29/2026, 11:36:07 PM · ok
+              - link "#101/29/2026, 11:34:07 PM · ok" [ref=e76] [cursor=pointer]:
+                - /url: /app/traces/10
+                - generic [ref=e77]: "#10"
+                - generic [ref=e78]: 1/29/2026, 11:34:07 PM · ok
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]:
+                - heading "Recent eval runs" [level=2] [ref=e82]
+                - paragraph [ref=e83]: Suite evaluations (baseline and candidate)
+              - link "View all" [ref=e84] [cursor=pointer]:
+                - /url: /app/evals
+            - generic [ref=e85]:
+              - link "#2completed · 78.0%" [ref=e86] [cursor=pointer]:
+                - /url: /app/evals/2
+                - generic [ref=e87]: "#2"
+                - generic [ref=e88]: completed · 78.0%
+              - link "#1completed · 85.0%" [ref=e89] [cursor=pointer]:
+                - /url: /app/evals/1
+                - generic [ref=e90]: "#1"
+                - generic [ref=e91]: completed · 85.0%
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - generic [ref=e94]:
+                - heading "Recent diffs" [level=2] [ref=e95]
+                - paragraph [ref=e96]: Baseline vs candidate comparison
+              - link "View all" [ref=e97] [cursor=pointer]:
+                - /url: /app/diff
+            - generic [ref=e98]:
+              - link "#8Δ 0.059 · 0 regressions" [ref=e99] [cursor=pointer]:
+                - /url: /app/diff/8
+                - generic [ref=e100]: "#8"
+                - generic [ref=e101]: Δ 0.059 · 0 regressions
+              - link "#7Δ 0.059 · 0 regressions" [ref=e102] [cursor=pointer]:
+                - /url: /app/diff/7
+                - generic [ref=e103]: "#7"
+                - generic [ref=e104]: Δ 0.059 · 0 regressions
+              - link "#6Δ 0.059 · 0 regressions" [ref=e105] [cursor=pointer]:
+                - /url: /app/diff/6
+                - generic [ref=e106]: "#6"
+                - generic [ref=e107]: Δ 0.059 · 0 regressions
+              - link "#5Δ 0.059 · 0 regressions" [ref=e108] [cursor=pointer]:
+                - /url: /app/diff/5
+                - generic [ref=e109]: "#5"
+                - generic [ref=e110]: Δ 0.059 · 0 regressions
+              - link "#4Δ 0.059 · 0 regressions" [ref=e111] [cursor=pointer]:
+                - /url: /app/diff/4
+                - generic [ref=e112]: "#4"
+                - generic [ref=e113]: Δ 0.059 · 0 regressions
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - generic [ref=e116]:
+                - heading "Recent replays" [level=2] [ref=e117]
+                - paragraph [ref=e118]: Trace re-runs with new config
+              - link "View all" [ref=e119] [cursor=pointer]:
+                - /url: /app/replay
+            - generic [ref=e120]:
+              - link "#12trace 6 · failed" [ref=e121] [cursor=pointer]:
+                - /url: /app/replay/12
+                - generic [ref=e122]: "#12"
+                - generic [ref=e123]: trace 6 · failed
+              - link "#11trace 6 · failed" [ref=e124] [cursor=pointer]:
+                - /url: /app/replay/11
+                - generic [ref=e125]: "#11"
+                - generic [ref=e126]: trace 6 · failed
+              - link "#10trace 6 · failed" [ref=e127] [cursor=pointer]:
+                - /url: /app/replay/10
+                - generic [ref=e128]: "#10"
+                - generic [ref=e129]: trace 6 · failed
+              - link "#9trace 6 · failed" [ref=e130] [cursor=pointer]:
+                - /url: /app/replay/9
+                - generic [ref=e131]: "#9"
+                - generic [ref=e132]: trace 6 · failed
+              - link "#8trace 6 · pending" [ref=e133] [cursor=pointer]:
+                - /url: /app/replay/8
+                - generic [ref=e134]: "#8"
+                - generic [ref=e135]: trace 6 · pending
+          - generic [ref=e136]:
+            - generic [ref=e137]:
+              - generic [ref=e138]:
+                - heading "Recent red-team runs" [level=2] [ref=e139]
+                - paragraph [ref=e140]: Adversarial prompt testing
+              - link "View all" [ref=e141] [cursor=pointer]:
+                - /url: /app/redteam
+            - generic [ref=e142]:
+              - link "#11staging · completed" [ref=e143] [cursor=pointer]:
+                - /url: /app/redteam/runs/11
+                - generic [ref=e144]: "#11"
+                - generic [ref=e145]: staging · completed
+              - link "#10staging · completed" [ref=e146] [cursor=pointer]:
+                - /url: /app/redteam/runs/10
+                - generic [ref=e147]: "#10"
+                - generic [ref=e148]: staging · completed
+              - link "#9staging · completed" [ref=e149] [cursor=pointer]:
+                - /url: /app/redteam/runs/9
+                - generic [ref=e150]: "#9"
+                - generic [ref=e151]: staging · completed
+              - link "#8staging · completed" [ref=e152] [cursor=pointer]:
+                - /url: /app/redteam/runs/8
+                - generic [ref=e153]: "#8"
+                - generic [ref=e154]: staging · completed
+              - link "#7staging · pending" [ref=e155] [cursor=pointer]:
+                - /url: /app/redteam/runs/7
+                - generic [ref=e156]: "#7"
+                - generic [ref=e157]: staging · pending
+  - alert [ref=e158]
+```

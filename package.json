@@ -1,0 +1,14 @@
+{
+  "name": "evalops-studio-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @evalops/web dev",
+    "lint:web": "pnpm --filter @evalops/web lint",
+    "build:web": "pnpm --filter @evalops/web build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
+
